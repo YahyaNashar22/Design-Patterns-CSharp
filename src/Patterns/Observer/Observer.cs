@@ -1,4 +1,5 @@
 using DesignPatterns.App;
+using DesignPatterns.Patterns.ObserverPattern;
 using DesignPatterns.Utility;
 using DesignPatterns.Views;
 
@@ -25,6 +26,28 @@ namespace DesignPatterns.Patterns
 
             DisplayUtilities.Divider();
 
+
+            GameData gameData = new GameData();
+
+            HealthDisplay hp = new HealthDisplay();
+            ScoreDisplay sc = new ScoreDisplay();
+            MessageDisplay mg = new MessageDisplay();
+
+            gameData.AttachObserver(hp);
+            gameData.AttachObserver(sc);
+            gameData.AttachObserver(mg);
+
+
+            gameData.Attack();
+            
+            for (int i = 0; i < 11; i++)
+            {
+                gameData.GetHit();
+            }
+
+            gameData.DetachObserver(sc);
+
+            gameData.Attack();
 
             DisplayUtilities.Divider();
 
