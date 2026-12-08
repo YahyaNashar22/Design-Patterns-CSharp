@@ -7,7 +7,7 @@ namespace DesignPatterns.Views
     public class MainScreen(Application app) : ViewBase(app)
     {
         private readonly Application _app = app;
-        private string[] _options = ["Factory", "Strategy", "Observer", "Exit"];
+        private string[] _options = ["Factory", "Strategy", "Observer", "Decorator", "Exit"];
         private int _selectedAnswer = 0;
 
         public override void Render()
@@ -46,6 +46,10 @@ namespace DesignPatterns.Views
 
                     case "Observer":
                         _app.ChangeView(new Observer(App));
+                        break;
+
+                    case "Decorator":
+                        _app.ChangeView(new Decorator(App));
                         break;
 
                     case "Exit":
