@@ -21,7 +21,7 @@ namespace DesignPatterns.Patterns
 
             Console.WriteLine($"=== {_patternName} Pattern ===");
             Console.WriteLine();
-            Console.WriteLine("Change ME");
+            Console.WriteLine($"The {_patternName} pattern attaches additional responsibilities to an object dynamically. Decorators provide a flexible alternative to subclassing for extending functionality.");
 
 
             DisplayUtilities.Divider();
